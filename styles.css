@@ -1,0 +1,46 @@
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#fec74f,#8300fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.game{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+#score{
+    font-size:30px;
+    margin:20px 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+button{
+    padding:20px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#ff6b6b;
+    color:white;
+    cursor:pointer;
+    transition:transform 0.1s, background 0.2s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    background:#ff6b6b;
+}
+
+button:active{
+    transform:scale(0.95);
+}
