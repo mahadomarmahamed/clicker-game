@@ -1,5 +1,5 @@
 let score = 0
-let autoClickers = 0
+let autoClickers = 2
 
 function clickCookie(){
     score++
