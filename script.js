@@ -1,24 +1,95 @@
-let score = 0
-let autoClickers = 2
+let score = 1
+let autoClickers = 1
+
+// Auto clicker upgrade
+let upgradeCost = 50
+
+// Click multiplier upgrade (ONE TIME)
+let clickMultiplier = 1
+let clickUpgradeCost = 1000
+let clickUpgradeBought = false
 
 function clickCookie(){
-    score++
+    score += clickMultiplier
     updateScore()
 }
 
 function buyUpgrade(){
-    if(score >= 50){
-        score -= 50
+    if(score >= upgradeCost){
+        score -= upgradeCost
         autoClickers++
         updateScore()
+    } else {
+        alert("Not enough score!")
+    }
+}
+
+function buyClickUpgrade(){
+    if(clickUpgradeBought){
+        return
+    }
+
+    if(score >= clickUpgradeCost){
+        score -= clickUpgradeCost
+        clickMultiplier = 2
+        clickUpgradeBought = true
+        updateScore()
+    } else {
+        alert("Not enough score!")
     }
 }
 
 function updateScore(){
-    document.getElementById("score").innerText = "Score: " + score
+    document.getElementById("score").innerText = "Score: " + Math.floor(score)
+    document.getElementById("auto").innerText = "Auto Clickers: " + autoClickers
+
+
+    document.getElementById("upgradeBtn").innerText =
+        "Buy Auto Clicker (Cost: " + upgradeCost + ")"
+
+
+    if(clickUpgradeBought){
+        document.getElementById("clickUpgradeBtn").innerText =
+            "2x Click Power (Bought)"
+        document.getElementById("clickUpgradeBtn").disabled = true
+    } else {
+        document.getElementById("clickUpgradeBtn").innerText =
+            "2x Click Power (Cost: " + clickUpgradeCost + ")"
+    }
 }
+
 
 setInterval(function(){
     score += autoClickers
     updateScore()
-},1000)
+}, 1000)
+
+
+let eventActive = false 
+
+function spawnEvent(){
+    if(eventActive) return
+
+    eventActive = true
+    document.getElementById("eventBtn").style.display = "inline"
+}
+
+function clickEvent(){
+    let bonus = Math.floor(score * 0.5) + 50
+    score += bonus
+
+    alert("Golden Cookie! +" + bonus + " score!")
+
+    eventActive = false
+    document.getElementById("eventBtn").style.display = "none"
+
+    updateScore()
+}
+
+setInterval(function(){
+    let chance = Math.random()
+
+    if(chance < 0.15){ // 15% chance every 10 sec
+        spawnEvent()
+    }
+}, 10000)
