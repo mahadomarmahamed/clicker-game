@@ -78,7 +78,7 @@ function clickEvent(){
     let bonus = Math.floor(score * 0.5) + 50
     score += bonus
 
-    alert("Golden Cookie! +" + bonus + " score!")
+    showFloatingText("+" + bonus)
 
     eventActive = false
     document.getElementById("eventBtn").style.display = "none"
@@ -89,7 +89,21 @@ function clickEvent(){
 setInterval(function(){
     let chance = Math.random()
 
-    if(chance < 0.15){ // 15% chance every 10 sec
+    if(chance < 0.20){ 
         spawnEvent()
     }
 }, 10000)
+
+function showFloatingText(text){
+    let container = document.getElementById("floatingContainer")
+
+    let el = document.createElement("div")
+    el.className = "floatingText"
+    el.innerText = text
+
+    container.appendChild(el)
+
+    setTimeout(() => {
+        el.remove()
+    }, 1000)
+}
