@@ -4,7 +4,7 @@ let autoClickers = 1
 // Auto clicker upgrade
 let upgradeCost = 50
 
-// Click multiplier upgrade (ONE TIME)
+// Click multiplier upgrade 
 let clickMultiplier = 1
 let clickUpgradeCost = 1000
 let clickUpgradeBought = false
@@ -14,6 +14,7 @@ function clickCookie(){
     updateScore()
 }
 
+// upgrades
 function buyUpgrade(){
     if(score >= upgradeCost){
         score -= upgradeCost
@@ -39,6 +40,7 @@ function buyClickUpgrade(){
     }
 }
 
+// autoclicker 
 function updateScore(){
     document.getElementById("score").innerText = "Score: " + Math.floor(score)
     document.getElementById("auto").innerText = "Auto Clickers: " + autoClickers
@@ -74,6 +76,7 @@ function spawnEvent(){
     document.getElementById("eventBtn").style.display = "inline"
 }
 
+// animation
 function clickEvent(){
     let bonus = Math.floor(score * 0.5) + 50
     score += bonus
@@ -94,6 +97,7 @@ setInterval(function(){
     }
 }, 10000)
 
+// text animation
 function showFloatingText(text){
     let container = document.getElementById("floatingContainer")
 
